@@ -1,0 +1,7 @@
+interface:
+  display_name: "国赛评委模拟审稿"
+  short_description: "逐问核对国赛论文的假设、创新、证据和表达，按剩余时间排修订顺序"
+  default_prompt: "使用 $mcm-cumcm-review，按国赛题面只读审稿，分开列出资格风险、核心反例与修订顺序。"
+
+policy:
+  allow_implicit_invocation: false

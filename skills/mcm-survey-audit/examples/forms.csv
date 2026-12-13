@@ -1,0 +1,7 @@
+key,check,route,choice
+s1,ok,Y,A|B
+s2,ok,Y,A|A
+s3,ok,Y,
+s4,ok,N,B
+s5,ok,,
+s6,fail,Y,A

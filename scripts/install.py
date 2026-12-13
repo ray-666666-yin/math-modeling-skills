@@ -203,7 +203,7 @@ def install_skills(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dest", type=Path, help="User-level skills directory; default: CODEX_HOME/skills or ~/.codex/skills")
-    parser.add_argument("--skill", action="append", nargs="+", metavar="NAME", help="Install only these skills; repeatable (default: all eight)")
+    parser.add_argument("--skill", action="append", nargs="+", metavar="NAME", help="Install only these skills; repeatable (default: all reviewed skills)")
     parser.add_argument("--dry-run", action="store_true", help="Show install/update/unchanged actions without creating any files")
     args = parser.parse_args(argv)
     names = [name for group in args.skill for name in group] if args.skill else list(SKILL_NAMES)

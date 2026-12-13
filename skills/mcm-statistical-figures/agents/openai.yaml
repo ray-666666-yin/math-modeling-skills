@@ -1,0 +1,7 @@
+interface:
+  display_name: "Python 统计图与数值核对"
+  short_description: "用统一色尺展示分群原值与标准化差异，或核查配对变化和分布"
+  default_prompt: "使用 $mcm-statistical-figures，按统计单位选择图型，保留原值并核对导出图和汇总表。"
+
+policy:
+  allow_implicit_invocation: false

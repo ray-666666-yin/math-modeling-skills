@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the eight distributable skills using only Python's standard library."""
+"""Check the distributable skills using only Python's standard library."""
 
 from __future__ import annotations
 
@@ -64,7 +64,7 @@ def check_repository(root: Path) -> list[str]:
     for name in sorted(set(SKILL_NAMES) - actual):
         errors.append(f"skills/{name}: required skill is missing")
     for name in sorted(actual - set(SKILL_NAMES)):
-        errors.append(f"skills/{name}: not in the reviewed eight-skill release manifest")
+        errors.append(f"skills/{name}: not in the reviewed release manifest")
 
     for name in SKILL_NAMES:
         folder = skill_root / name

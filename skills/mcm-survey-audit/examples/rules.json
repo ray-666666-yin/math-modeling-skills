@@ -1,0 +1,10 @@
+{
+  "id": "key",
+  "filters": [{"field": "check", "equals": "ok"}],
+  "questions": {
+    "choice": {
+      "values": ["A", "B"], "separator": "|",
+      "when": {"field": "route", "values": ["Y", "N"], "in": ["Y"]}
+    }
+  }
+}

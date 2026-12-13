@@ -18,6 +18,10 @@ SKILL_NAMES = (
     "mcm-paper-flowcharts",
     "mcm-model-handoff",
     "mcm-result-lineage",
+    "mcm-survey-audit",
+    "mcm-cluster-profiles",
+    "mcm-statistical-figures",
+    "mcm-cumcm-review",
 )
 REPO_ROOT = Path(__file__).resolve().parents[1]
 

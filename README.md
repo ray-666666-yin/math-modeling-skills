@@ -16,8 +16,24 @@
 | [mcm-word-to-latex](skills/mcm-word-to-latex/SKILL.md) | 将队伍 Word 稿转入已有 LaTeX 模板并核对内容 |
 | [mcm-model-handoff](skills/mcm-model-handoff/SKILL.md) | 跨队员、跨聊天交接模型版本与变更影响 |
 | [mcm-result-lineage](skills/mcm-result-lineage/SKILL.md) | 对齐原始结果、图表、正文和附件 |
+| [mcm-survey-audit](skills/mcm-survey-audit/SKILL.md) | 核对整卷筛选、分支题和多选题的分母 |
+| [mcm-cluster-profiles](skills/mcm-cluster-profiles/SKILL.md) | 比较不同 K 的分离度与稳定性，生成原量纲画像 |
+| [mcm-statistical-figures](skills/mcm-statistical-figures/SKILL.md) | 生成带原值的热图、配对变化与分类诊断图，导出 PNG、SVG 和汇总表 |
+| [mcm-cumcm-review](skills/mcm-cumcm-review/SKILL.md) | 按国赛题面逐问审稿，区分资格风险、结论漏洞和限时修订 |
 
-前六项整理自备赛与比赛期间的个人技能；后两项是在赛后复盘中补充的协作方法。公开版已重写为通用说明，并配有合成示例。
+## 市调与统计建模
+
+这次从市调复盘中抽出了三项可单独使用的工具。问卷审计适用于分支表单，聚类与制图也适用于城市、产品和设备状态。下面用合成数据跑一遍，输出写到尚不存在的路径。
+
+```sh
+python skills/mcm-survey-audit/scripts/audit.py skills/mcm-survey-audit/examples/forms.csv skills/mcm-survey-audit/examples/rules.json
+python skills/mcm-cluster-profiles/scripts/profiles.py skills/mcm-cluster-profiles/examples/units.csv --features visits delay --k 2 3 --select 2 --output profile.json
+python skills/mcm-statistical-figures/scripts/figures.py profile profile.json profile-fig
+```
+
+第一条使用标准库，后两条按需安装 `python -m pip install numpy scikit-learn matplotlib`。样例应得到 2 人有效作答、12 个分群对象、两组各 6 个对象。K=2 是演示选择。两种 K 即便跨种子一样稳定，分离度也可能不同。使用真实数据时先去掉 `--select 2 --output profile.json` 比较候选。
+
+四项新增技能均显式调用。国赛评阅独立使用，只提供模拟意见。预测变量泄漏、空间模型对照和统计结论核对已分别并入选型、创新与结果追溯。
 
 ## 全局安装
 
@@ -46,6 +62,10 @@ python scripts/install.py --skill mcm-model-handoff mcm-result-lineage
 使用 $mcm-model-selection，结合题面和附件，逐问比较首选与备选模型。
 使用 $mcm-model-handoff，整理当前采用模型、未决分支和需要同步的产物。
 使用 $mcm-result-lineage，核对结果表、正文和附件的数值来源与口径。
+使用 $mcm-survey-audit，按题本复核跳题和多选题分母。
+使用 $mcm-cluster-profiles，比较不同 K，报告支持和反对分群的证据。
+使用 $mcm-statistical-figures，用画像表画原值热图，保留负值与单位。
+使用 $mcm-cumcm-review，国赛终审，剩 2 小时，只读，给三项必改建议和验收条件。
 ```
 
 推荐顺序是：理解问题与选型 → 改进与验证 → 实现与绘图 → 论文整理 → 交接与结果核对。每项也能独立使用，按任务需要选择。

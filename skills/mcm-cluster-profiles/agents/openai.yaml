@@ -1,0 +1,7 @@
+interface:
+  display_name: "聚类选择与分群画像"
+  short_description: "区分聚类的分离度、稳定性与实际用途，输出可核对的分群画像"
+  default_prompt: "使用 $mcm-cluster-profiles，比较候选 K 的分离度与稳定性，核对每个画像的原始证据。"
+
+policy:
+  allow_implicit_invocation: false

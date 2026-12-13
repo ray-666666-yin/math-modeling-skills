@@ -1,0 +1,7 @@
+interface:
+  display_name: "问卷与样本口径审计"
+  short_description: "核对样本流失、问卷分支和多选比例，找出结论与题意之间的偏差"
+  default_prompt: "使用 $mcm-survey-audit，按题本核对每题分母、跳题和样本版本，列出会改变结论的异常。"
+
+policy:
+  allow_implicit_invocation: false
