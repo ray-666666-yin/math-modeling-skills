@@ -33,6 +33,8 @@ python skills/mcm-statistical-figures/scripts/figures.py profile profile.json pr
 
 第一条使用标准库，后两条按需安装 `python -m pip install numpy scikit-learn matplotlib`。样例应得到 2 人有效作答、12 个分群对象、两组各 6 个对象。K=2 是演示选择。两种 K 即便跨种子一样稳定，分离度也可能不同。使用真实数据时先去掉 `--select 2 --output profile.json` 比较候选。
 
+在聚类命令末尾加上 `--alternate delay_adjusted`，即可比较同一批对象在两套变量定义下的分组一致性。即使换种子很稳定，换测量方式后也可能重新分组。
+
 四项新增技能均显式调用。国赛评阅独立使用，只提供模拟意见。预测变量泄漏、空间模型对照和统计结论核对已分别并入选型、创新与结果追溯。
 
 ## 全局安装

@@ -26,6 +26,16 @@ python scripts/profiles.py examples/units.csv --features visits delay --k 2 3 --
 
 脚本按总体标准差缩放，拒绝缺失、非有限值和常量列。每个种子独立运行 K-Means，固定每次 10 次初始化。表中报告轮廓均值与范围、跨运行两两 ARI 的均值和最小值、各次最小簇规模。选中 K 后取与其他运行平均 ARI 最大的一次，平局取更小惯量，再取较小种子。输出不含个体 ID。完整轮廓计算耗时随样本量近似平方增长，大样本先设计固定抽样方案。
 
+## 量表与变量敏感性
+
+要区分“换种子”和“换测量方法”，先在同一张表按 ID 对齐两套特征，例如一列是按题本反向计分的合成分，另一列是排除有歧义题项后重算的合成分。固定共同样本，记录删项理由与量表一致性，不能为提高指标而更改正式计分。合成例用调整后的时延单指标替代双指标。K=2 时两套分组的 ARI 约为 0.022。若只考察时延修正，主方案也只用 delay 一列，以便隔离改动。
+
+```sh
+python scripts/profiles.py examples/units.csv --features visits delay --alternate delay_adjusted --k 2 3
+```
+
+每个 K 的 alternate 单独报告备选方案，between_specs_ari 比较两套方案各自的代表分组。主方案和备选的组内跨种子 ARI 都高、方案之间 ARI 低时，优先复查构念、权重和变量选择，暂缓固定画像名称。各自最优 K 不同时另列差异。若选中 K，画像仅导出主方案。此检查不替代独立样本验证。
+
 交付候选表、采用理由、画像表和一个能推翻分群的检验。已有标签时沿用原始标签和特征版本，别把新拟合冒充复现。可将 profile.json 交给 mcm-statistical-figures。
 
 短提示：使用 $mcm-cluster-profiles，比较 K 与跨种子稳定性，给出支持及反对现有分组的证据。

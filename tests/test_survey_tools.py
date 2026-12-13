@@ -59,10 +59,14 @@ class SurveyTools(unittest.TestCase):
     def test_clusters_and_optional_render(self):
         path = self.work / "profiles.json"
         args = ["examples/units.csv", "--features", "visits", "delay", "--k", "2", "3"]
-        self.run_tool(CLUSTER, "profiles.py", *args, "--select", "2", "--output", path)
+        self.run_tool(CLUSTER, "profiles.py", *args, "--select", "2", "--output", path,
+                      "--alternate", "delay_adjusted")
         data = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual([g["n"] for g in data["groups"]], [6, 6])
         self.assertAlmostEqual(data["candidates"][0]["ari_min"], 1)
+        self.assertAlmostEqual(data["candidates"][0]["between_specs_ari"], 1 / 45)
+        self.assertEqual(data["alternate_features"], ["delay_adjusted"])
+        self.assertEqual(data["candidates"][1]["alternate"]["k"], 3)
         self.assertGreater(data["candidates"][0]["silhouette_mean"], 0.8)
         for j in range(2):
             self.assertAlmostEqual(sum(g["n"] * g["z"][j] for g in data["groups"]), 0)

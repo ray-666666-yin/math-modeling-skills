@@ -43,6 +43,7 @@ def main():
     parser.add_argument("--features", nargs="+", required=True)
     parser.add_argument("--k", nargs="+", required=True, type=int)
     parser.add_argument("--runs", type=int, default=5)
+    parser.add_argument("--alternate", nargs="+", help="Alternative numeric columns on the same rows")
     parser.add_argument("--select", type=int)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
@@ -51,28 +52,41 @@ def main():
     if (args.select is None) != (args.output is None) or (
             args.select is not None and args.select not in args.k):
         parser.error("Pair --output with --select from candidate K values")
+    alternate = args.alternate or []
+    if len(set(alternate)) != len(alternate):
+        parser.error("Duplicate alternate features")
+    columns = args.features + alternate
     with args.csv.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
         fields = reader.fieldnames or []
-        if len(set(fields)) != len(fields) or not set(args.features) <= set(fields):
+        if len(set(fields)) != len(fields) or not set(columns) <= set(fields):
             parser.error("Missing or duplicate columns")
         rows = []
         for row in reader:
             if None in row or None in row.values():
                 parser.error("Ragged CSV")
             try:
-                rows.append([float(row[f]) for f in args.features])
+                rows.append([float(row[f]) for f in columns])
             except ValueError:
                 parser.error(f"Missing or nonnumeric feature on line {reader.line_num}")
     x = np.asarray(rows)
     if not rows or not np.isfinite(x).all() or (np.ptp(x, axis=0) == 0).any():
         parser.error("Need finite observations with varying features")
-    if min(args.k) < 2 or max(args.k) >= len(x) or max(args.k) > len(np.unique(x, axis=0)):
+    x, other = np.split(x, [len(args.features)], axis=1)
+    if (min(args.k) < 2 or max(args.k) >= len(x) or max(args.k) > len(np.unique(x, axis=0))
+            or (alternate and max(args.k) > len(np.unique(other, axis=0)))):
         parser.error("Check K against sample count and distinct observations")
     z = StandardScaler().fit_transform(x)
     report = dict(n=len(x), features=args.features, candidates=[])
+    if alternate:
+        report["alternate_features"] = alternate
+        other_z = StandardScaler().fit_transform(other)
     for k in sorted(set(args.k)):
         diagnostics, labels = compare(z, k, args.runs)
+        if alternate:
+            alternative, other_labels = compare(other_z, k, args.runs)
+            diagnostics["alternate"] = alternative
+            diagnostics["between_specs_ari"] = float(adjusted_rand_score(labels, other_labels))
         report["candidates"].append(diagnostics)
         if k == args.select:
             report["selected_k"] = k
