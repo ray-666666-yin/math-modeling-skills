@@ -1,8 +1,19 @@
 # 数学建模 Skills｜市调国三｜数模国二｜美赛H 选手自用｜备赛美赛M/F中
 
-把备赛、比赛和赛后复盘中的工作方法，整理成能跨项目复用的 AI 技能。
+我们三个人都学应用数学。国赛做干燥模型时，有一问要求含水率严格小于 0.15。程序算出 0.1499999755，论文表格里却是 0.1500。后来我给自己留了条规矩，先用原值判定，再决定表格怎么写。
 
-从模型选型、创新验证，到 MATLAB 绘图、流程图和论文整理，再到模型交接与结果追溯。本仓库分享个人实践，欢迎参考、反馈和持续改进。获奖经历是项目背景；具体任务仍需要核验假设、计算和论证。
+这里放我日常用的 12 项 Skills，也记录它们是怎么从一次次选题、试算、返工里长出来的。备赛美赛时，我会把读论文碰到的判断改成小实验，看看换一道题还管不管用。
+
+## [美赛备赛工作台](practice/README.md)
+
+| 想做的事 | 从这里开始 |
+| --- | --- |
+| 在手机上接着读论文 | 把[远程学习任务](practice/remote.md)交给 Nari 或其他能读取仓库的助手。新发现按[模板](practice/template.json)存成一条记录 |
+| 看一次比赛怎样做下来 | [国赛复盘](practice/history.md) · [按步骤筛选的过程表](practice/events.csv) |
+| 从读懂一篇到自己验算 | [六篇 B 题笔记](practice/studies.md) · [补水量复算](practice/water/README.md) · [ODE 峰值检验](practice/ode/README.md) |
+| 三人组队演练 | [美赛时间安排、英文摘要与提交核对](practice/contest.md) · [本机试跑与定版](practice/local.md) |
+
+只看笔记可以直接在网页上读。下载仓库后，在根目录用 `python scripts/practice.py` 查看进度、返工和待复核问题。练习用 Python 标准库，已有 Skills 可以保持原样。
 
 ## 技能清单
 
@@ -76,14 +87,18 @@ python scripts/install.py --skill mcm-model-handoff mcm-result-lineage
 
 ## 更新与维护
 
-更新本地仓库后，重新运行安装器即可；相同文件会跳过。
+先查看本机改动，再拉取仓库并检查。最后一行只预览安装差异。
 
 ```sh
+git status -sb
 git pull --ff-only
 python scripts/check.py
+python scripts/practice.py
 python -m unittest discover -s tests
-python scripts/install.py
+python scripts/install.py --dry-run
 ```
+
+只更新备赛资料，执行到这里就够了。想替换某一项已安装技能时，按上面的单项安装方法指定名称，先在独立目录试用。
 
 欢迎提交 Issue 或 PR，描述遇到的问题、最小合成示例和预期结果。贡献约定见 [CONTRIBUTING.md](CONTRIBUTING.md)，版本变化见 [CHANGELOG.md](CHANGELOG.md)。
 

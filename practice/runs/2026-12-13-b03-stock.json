@@ -1,0 +1,15 @@
+{
+  "case": "B03",
+  "stage": "validation",
+  "question": "同样的年末库存是否会掩盖过程缺水？",
+  "baseline": "四天各消耗 2 吨，第一天和第三天各到 4 吨",
+  "change": "将两次到货改成 2 吨和 6 吨",
+  "check": "手算逐日净库存，比较期末和最小值，积欠允许结转",
+  "result": "两组期末均为 0，最低期末净库存分别为 0 和 −2 吨。只核算了确定性情景。",
+  "decision": "retest",
+  "evidence": "practice/studies.md",
+  "next": "第二批延迟一天后复核，再用同一批延迟路径比较全年无短缺概率。",
+  "minutes": null,
+  "rework_minutes": null,
+  "cause": ""
+}

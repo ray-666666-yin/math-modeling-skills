@@ -1,0 +1,15 @@
+{
+  "case": "B05",
+  "stage": "experiment",
+  "question": "总输入相同且期末达标能否保证全程达标？",
+  "baseline": "四年均匀输入，每年 10 吨，合成上限 30 吨",
+  "change": "保持总量 40 吨，改为前两年各 20 吨，后两年无输入",
+  "check": "解析递推和独立 RK4 步长减半，细网格差小于 1e-6 吨，按连续区间单调性检查峰值",
+  "result": "前置方案峰值 31.4775 吨，期末 19.0921 吨。均匀方案峰值 25.2848 吨。期末检查漏报。",
+  "decision": "drop",
+  "evidence": "practice/ode/README.md",
+  "next": "淘汰只查期末的判定。在 B03 中试验逐日库存最小值。",
+  "minutes": null,
+  "rework_minutes": null,
+  "cause": ""
+}

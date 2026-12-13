@@ -1,0 +1,15 @@
+{
+  "case": "B02",
+  "stage": "validation",
+  "question": "年净补水量和运力占比是否自洽？",
+  "baseline": "式 (21) 与表 4 的三组参数，年有效运力 179000 吨",
+  "change": "显式换算升、千克、吨，使用原始质量判定超限",
+  "check": "三组表值相符，回收率为 0 和 1 时量纲与极限正确，另测舍入边界",
+  "result": "三组年量 9125、109500、365000 吨。额外算例超限 3.30 吨时仍显示 100.00%。",
+  "decision": "keep",
+  "evidence": "practice/water/README.md",
+  "next": "把未舍入判定和展示精度分开，用在容量和库存边界检查。",
+  "minutes": null,
+  "rework_minutes": null,
+  "cause": ""
+}
