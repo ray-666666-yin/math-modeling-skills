@@ -16,6 +16,8 @@ SKILL_NAMES = (
     "mcm-word-to-latex",
     "matlab-paper-plotting",
     "mcm-paper-flowcharts",
+    "mcm-polished-overview",
+    "mcm-paper-reproduction",
     "mcm-model-handoff",
     "mcm-result-lineage",
     "mcm-survey-audit",

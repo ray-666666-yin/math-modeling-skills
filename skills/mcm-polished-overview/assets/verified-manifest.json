@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "fixture": "herb-workflow-2026-12-14",
+  "reference_included": false,
+  "svg_sha256": "9ace06f11ed5e68d2f19fb96a4b141f1a6770d42c47cd41c6bd49f7cb0d4937d",
+  "pptx_sha256": "44d7729ab2e4fbc754b5504183c6557c99a3a20246ba32f6c4f82a2e208de58a",
+  "native_text_boxes": 91,
+  "native_freeforms": 3460,
+  "reproduction_bitmap_count": 0,
+  "prior_delivered_svg_exact_match": true,
+  "prior_delivered_lower_shape_tree_exact_match_in_reference_mode_ignoring_group_name": true,
+  "comparison_source_not_distributed": true
+}

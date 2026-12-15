@@ -1,0 +1,3 @@
+interface:
+  display_name: "复现论文"
+  short_description: "逐图复现、可编辑重建、数值验算与原生 LaTeX 复排"

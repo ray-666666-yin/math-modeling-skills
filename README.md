@@ -2,7 +2,7 @@
 
 我们三个人都学应用数学。国赛做干燥模型时，有一问要求含水率严格小于 0.15。程序算出 0.1499999755，论文表格里却是 0.1500。后来我给自己留了条规矩，先用原值判定，再决定表格怎么写。
 
-这里放我日常用的 12 项 Skills，也记录它们是怎么从一次次选题、试算、返工里长出来的。备赛美赛时，我会把读论文碰到的判断改成小实验，看看换一道题还管不管用。
+这里放我日常用的 14 项 Skills，也记录它们是怎么从一次次选题、试算、返工里长出来的。备赛美赛时，我会把读论文碰到的判断改成小实验，看看换一道题还管不管用。
 
 ## [美赛备赛工作台](practice/README.md)
 
@@ -24,6 +24,8 @@
 | [mcm-model-summary](skills/mcm-model-summary/SKILL.md) | 从已有推导提取核心公式，整理模型总结 |
 | [matlab-paper-plotting](skills/matlab-paper-plotting/SKILL.md) | 生成论文图表及可编辑文件 |
 | [mcm-paper-flowcharts](skills/mcm-paper-flowcharts/SKILL.md) | 整理技术路线，生成可编辑 draw.io 图 |
+| [精美版总流程图制作](skills/mcm-polished-overview/SKILL.md) | 原生可编辑 PPT，按确定源文件重跑药材总图 |
+| [复现论文](skills/mcm-paper-reproduction/SKILL.md) | 分开验收图、数值、公式、版式和可重跑交付 |
 | [mcm-word-to-latex](skills/mcm-word-to-latex/SKILL.md) | 将队伍 Word 稿转入已有 LaTeX 模板并核对内容 |
 | [mcm-model-handoff](skills/mcm-model-handoff/SKILL.md) | 跨队员、跨聊天交接模型版本与变更影响 |
 | [mcm-result-lineage](skills/mcm-result-lineage/SKILL.md) | 对齐原始结果、图表、正文和附件 |
